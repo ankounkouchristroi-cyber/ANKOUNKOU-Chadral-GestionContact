@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestionnaire de contacts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">C</div>
+        <div>
+          <h1>Contacts</h1>
+          <p class="brand-sub">Carnet personnel</p>
+        </div>
+      </div>
+
+      <form id="contactForm" class="contact-form" novalidate>
+        <input type="hidden" id="contactId" name="contactId">
+
+        <div class="field">
+          <label for="firstName">Prénom <span class="required">*</span></label>
+          <input type="text" id="firstName" name="firstName" placeholder="Jean" required minlength="2" maxlength="40" autocomplete="given-name">
+          <small class="error" id="firstNameError"></small>
+        </div>
+
+        <div class="field">
+          <label for="lastName">Nom <span class="required">*</span></label>
+          <input type="text" id="lastName" name="lastName" placeholder="Dupont" required minlength="2" maxlength="40" autocomplete="family-name">
+          <small class="error" id="lastNameError"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="jean@exemple.com" required autocomplete="email">
+          <small class="error" id="emailError"></small>
+        </div>
+
+        <div class="field">
+          <label for="phone">Téléphone</label>
+          <input type="tel" id="phone" name="phone" placeholder="+221 77 123 45 67" autocomplete="tel">
+          <small class="error" id="phoneError"></small>
+        </div>
+
+        <div class="field">
+          <label for="company">Entreprise</label>
+          <input type="text" id="company" name="company" placeholder="Acme Corp" maxlength="60">
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" placeholder="Notes..." rows="2" maxlength="200"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn" id="submitBtn">Ajouter</button>
+          <button type="button" class="cancel-btn" id="cancelBtn" hidden>Annuler</button>
+        </div>
+      </form>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" class="search-input" placeholder="Rechercher un contact...">
+        </div>
+
+        <select id="sortSelect" class="sort-select">
+          <option value="lastName">Nom</option>
+          <option value="firstName">Prénom</option>
+          <option value="company">Entreprise</option>
+          <option value="createdAt">Date d'ajout</option>
+        </select>
+
+        <button type="button" id="exportBtn" class="io-btn">Exporter</button>
+
+        <label class="io-btn import-label">
+          Importer
+          <input type="file" id="importInput" accept="application/json" hidden>
+        </label>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card">
+          <span class="stat-label">Total</span>
+          <span class="stat-value" id="counter">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Affichés</span>
+          <span class="stat-value" id="shownCount">0</span>
+        </div>
+      </section>
+
+      <ul id="contactList" class="contact-grid"></ul>
+
+      <p id="emptyState" class="empty" hidden>Aucun contact</p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
